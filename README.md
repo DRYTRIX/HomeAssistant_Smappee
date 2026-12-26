@@ -89,6 +89,25 @@ Under **Configure → Smappee Overview → Options**:
 - **Charging park ID override** — if session list is empty, park fallback URL uses this ID instead of the service location ID.
 - **Debug session JSON keys** — logs key names at debug level and shows them on the Diagnostics tab.
 
+## Privacy
+
+The integration talks to the Smappee cloud with your own credentials. Apart from that it sends an **anonymous install census**, so the maintainer can see roughly how many people use it and on which versions: one small message a day to `https://analytics.timetracker.drytrix.com/v1/ping`.
+
+The choice is on the setup form (ticked) and under **Configure → Options → Share anonymous usage statistics**. Entries made before this existed send nothing until you tick it there. Turning it off, or deleting the integration, sends one `goodbye` and then nothing.
+
+| Sent | Example |
+|------|---------|
+| Random ID, made in your Home Assistant, not linked to your account | `3f0c…` |
+| Event | `first_seen`, `heartbeat`, `upgraded`, `goodbye` |
+| Integration version, Home Assistant version | `0.4.0`, `2026.12` |
+| System, processor type, language | `Linux`, `aarch64`, `nl` |
+| Number of locations and chargers, as a range | `1`, `2-5` |
+| Which of these are in use | reimbursement, capacity tracking, advanced panel, demo mode |
+
+The receiver looks up your country from the IP address of the message, on the server itself, and stores only the country. The IP address is not stored.
+
+**Never sent**: credentials, tokens, names, e-mail, location IDs, serial numbers, measurements, sessions or costs.
+
 ## Disclaimer
 
 Smappee API field names vary by firmware and product. Missing metrics show as empty or “stale” in the UI. EV and session endpoints are best-effort.

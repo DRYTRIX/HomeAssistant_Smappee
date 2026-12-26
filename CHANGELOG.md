@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Anonymous install census**: one small message a day with the versions, language and a rough number of chargers, never account data. The choice is on the setup form (ticked) and under *Options*. Existing entries send nothing until you turn it on. See *Privacy* in the README for every field.
+
 ## [0.3.2] - 2026-03-20
 
 ### Fixed

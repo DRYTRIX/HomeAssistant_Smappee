@@ -15,7 +15,11 @@
         "title": "Service location",
         "description": "Choose the installation to monitor.",
         "data": {
-          "service_location_id": "Service location"
+          "service_location_id": "Service location",
+          "enable_census": "Share anonymous usage statistics"
+        },
+        "data_description": {
+          "enable_census": "Sends the integration version, Home Assistant version, language and a rough number of chargers to the maintainer once a day. The server also notes your country, not your IP address. Never your account, location, serial numbers or measurements."
         }
       },
       "reauth_confirm": {
@@ -86,7 +90,11 @@
           "be_capacity_warn_pct": "Belgium: warn threshold (% of contract)",
           "be_capacity_eur_per_kw_year": "Belgium: illustrative €/kW/year",
           "assistant_off_peak_price_per_kwh": "Assistant: off-peak €/kWh (optional)",
-          "assistant_assumed_session_kwh": "Assistant: assumed kWh for savings estimate"
+          "assistant_assumed_session_kwh": "Assistant: assumed kWh for savings estimate",
+          "enable_census": "Share anonymous usage statistics"
+        },
+        "data_description": {
+          "enable_census": "Sends the integration version, Home Assistant version, language and a rough number of chargers to the maintainer once a day. The server also notes your country, not your IP address. Never your account, location, serial numbers or measurements."
         }
       }
     }

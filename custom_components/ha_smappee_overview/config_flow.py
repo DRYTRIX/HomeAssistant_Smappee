@@ -30,6 +30,7 @@ from .const import (
     CONF_ADVANCED_PANEL,
     CONF_DEBUG_SESSION_JSON_KEYS,
     CONF_DEMO_MODE,
+    CONF_ENABLE_CENSUS,
     CONF_EI_CHARGE_PHASES,
     CONF_EI_ENABLE_CAPACITY_TRACKING,
     CONF_EI_LINE_VOLTAGE,
@@ -151,6 +152,7 @@ class SmappeeOverviewConfigFlow(ConfigFlow, domain=DOMAIN):
                     CONF_SERVICE_LOCATION_ID: loc_id,
                     CONF_SERVICE_LOCATION_NAME: name,
                 },
+                options={CONF_ENABLE_CENSUS: user_input[CONF_ENABLE_CENSUS]},
             )
 
         try:
@@ -170,6 +172,7 @@ class SmappeeOverviewConfigFlow(ConfigFlow, domain=DOMAIN):
                             CONF_SERVICE_LOCATION_ID,
                             description="Service location ID (from Smappee app if list is empty)",
                         ): vol.Coerce(int),
+                        vol.Required(CONF_ENABLE_CENSUS, default=True): cv.boolean,
                     }
                 ),
                 errors=errors or {"base": "no_locations"},
@@ -182,6 +185,7 @@ class SmappeeOverviewConfigFlow(ConfigFlow, domain=DOMAIN):
                     vol.Required(CONF_SERVICE_LOCATION_ID): vol.In(
                         {loc.id: f"{loc.name} ({loc.id})" for loc in locations}
                     ),
+                    vol.Required(CONF_ENABLE_CENSUS, default=True): cv.boolean,
                 }
             ),
             errors=errors,
@@ -600,6 +604,10 @@ class SmappeeOverviewOptionsFlow(OptionsFlow):
                         CONF_BE_CAPACITY_EUR_PER_KW_YEAR,
                         default=entry.options.get(CONF_BE_CAPACITY_EUR_PER_KW_YEAR),
                     ): vol.Any(None, vol.All(vol.Coerce(float), vol.Range(min=0, max=10000))),
+                    vol.Optional(
+                        CONF_ENABLE_CENSUS,
+                        default=entry.options.get(CONF_ENABLE_CENSUS, False),
+                    ): cv.boolean,
                 }
             ),
         )
