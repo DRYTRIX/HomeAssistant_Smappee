@@ -22,6 +22,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.components import websocket_api
 
 from .api.client import SmappeeAPIClient, SmappeeApiError
+from .census import async_schedule_census
 from .const import (
     CONF_ACCESS_TOKEN,
     CONF_CLIENT_ID,
@@ -190,6 +191,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    async_schedule_census(hass)
 
     return True
 
@@ -197,6 +199,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Reload on options change."""
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Say goodbye to the census when the last sharing entry is deleted."""
+    async_schedule_census(hass, removed=entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
